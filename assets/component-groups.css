@@ -172,6 +172,7 @@
 }
 .framework-tool-groups > .framework-tool-group .framework-tool-link {
   min-height: 28px;
+  font-weight: 600;
 }
 .framework-tool-groups > .framework-tool-group .framework-tool-link:not(:nth-last-child(-n+2)) {
   box-shadow: inset 0 -1px #e5ebe7;
