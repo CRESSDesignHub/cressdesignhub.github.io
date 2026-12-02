@@ -57,9 +57,10 @@
 }
 
 .qualified-component-groups .framework-component-link {
+  position: relative;
   display: block;
   break-inside: avoid;
-  padding: 3px 5px;
+  padding: 3px 19px 3px 5px;
   border: 0;
   border-radius: 3px;
   color: #30483f;
@@ -69,13 +70,31 @@
 }
 
 .qualified-component-groups .framework-component-link::after {
-  content: none;
+  content: "";
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: solid #78897f;
+  border-width: 1.4px 1.4px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+  transition: none;
 }
 
 .qualified-component-groups .framework-component-link:is(:hover, :focus-visible) {
   color: #075e4a;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  background: #edf3ef;
+  text-decoration: none;
+}
+
+.qualified-component-groups .framework-component-link:is(:hover, :focus-visible)::after {
+  border-color: #075e4a;
+}
+
+.qualified-component-groups .framework-component-link:focus-visible {
+  outline: 2px solid #24684f;
+  outline-offset: -2px;
 }
 
 @container component-pool (min-width: 520px) {
