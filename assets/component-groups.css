@@ -1,0 +1,135 @@
+/* Component index in the architecture overview. Width excludes the scenario rail. */
+.qualified-pool {
+  container: component-pool / inline-size;
+}
+
+.qualified-component-groups {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.qualified-component-groups .framework-column {
+  background: #fff;
+}
+
+.qualified-component-groups .framework-stack {
+  grid-template: none / minmax(0, 1fr);
+  align-content: start;
+  gap: 0;
+  padding: 0 12px;
+}
+
+.qualified-component-groups .framework-stack > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 4px 12px;
+  min-height: 0;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.qualified-component-groups .framework-stack > div + div {
+  border-top: 1px solid #dde5e0;
+}
+
+.qualified-component-groups .framework-stack strong {
+  border-left: 2px solid #438d75;
+  padding-left: 7px;
+  margin-block: 3px;
+  color: #184b3c;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.qualified-component-groups .middleware-column .framework-stack strong {
+  border-left-color: #dca342;
+  color: #73501d;
+}
+
+.qualified-component-groups .framework-component-links {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  column-gap: 10px;
+}
+
+.qualified-component-groups .framework-component-link {
+  display: block;
+  break-inside: avoid;
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 3px;
+  color: #30483f;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.qualified-component-groups .framework-component-link::after {
+  content: none;
+}
+
+.qualified-component-groups .framework-component-link:is(:hover, :focus-visible) {
+  color: #075e4a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@container component-pool (min-width: 520px) {
+  .qualified-component-groups .framework-stack > div {
+    grid-template-columns: minmax(98px, 22%) minmax(0, 1fr);
+  }
+  .security-column .framework-component-links {
+    column-count: 2;
+  }
+}
+
+@container component-pool (min-width: 800px) {
+  .qualified-component-groups {
+    grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+    grid-template-rows: auto repeat(4, auto);
+    row-gap: 0;
+  }
+  .qualified-component-groups .framework-column {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: 1 / span 5;
+    min-width: 0;
+  }
+  .qualified-component-groups .security-column { grid-column: 1; }
+  .qualified-component-groups .middleware-column { grid-column: 2; }
+  .qualified-component-groups .framework-stack {
+    grid-template-rows: subgrid;
+    grid-row: 2 / span 4;
+  }
+}
+
+/* The original mobile overview used a 1080px canvas. Keep any wide diagrams
+   scrollable locally so the component index fits the device itself. */
+@media (max-width: 760px) {
+  .framework-goal, .framework-body, .framework-base { min-width: 0; }
+  .framework-goal, .framework-body { grid-template-columns: minmax(0, 1fr); }
+  .framework-goal-statement { padding: 14px; }
+  .framework-goal-statement strong { white-space: normal; }
+  .framework-goal-items { grid-template-columns: repeat(3, 1fr); padding: 0 14px 14px; }
+  .framework-body { padding: 8px; }
+  .scenario-rail { padding: 12px; }
+  .scenario-tags { display: flex; flex-wrap: wrap; margin-top: 8px; }
+  .scenario-tags span { min-height: 0; }
+  .rail-foundation { margin-top: 8px; padding: 8px 0 0; }
+  .rail-foundation strong { margin-top: 2px; }
+  .framework-tools .framework-tool-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .framework-main .lane-steps {
+    grid-template-columns: repeat(5, minmax(84px, 1fr));
+    overflow-x: auto;
+  }
+  .framework-base { gap: 8px; padding: 12px; }
+  .qualified-component-groups { padding: 6px; }
+  .qualified-component-groups .framework-column header { padding: 10px 12px; }
+  .qualified-component-groups .framework-component-link { min-height: 34px; }
+}
