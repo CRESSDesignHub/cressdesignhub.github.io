@@ -203,3 +203,13 @@
     box-shadow: inset 0 -1px #e5ebe7;
   }
 }
+
+.component-card .status-badge.access-开放准备中 {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  padding: 4px 8px;
+  background: #ffe4a9;
+  color: #714a00;
+  line-height: 1.4;
+}
