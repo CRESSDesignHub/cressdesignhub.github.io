@@ -56,7 +56,8 @@
   column-gap: 10px;
 }
 
-.qualified-component-groups .framework-component-link {
+.qualified-component-groups .framework-component-link,
+.framework-tool-groups > .framework-tool-group .framework-tool-link {
   position: relative;
   display: block;
   break-inside: avoid;
@@ -67,34 +68,32 @@
   font-size: 13px;
   line-height: 1.45;
   font-weight: 500;
-}
 
-.qualified-component-groups .framework-component-link::after {
-  content: "";
-  position: absolute;
-  right: 7px;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  border: solid #78897f;
-  border-width: 1.4px 1.4px 0 0;
-  transform: translateY(-50%) rotate(45deg);
-  transition: none;
-}
+  &::after {
+    content: "";
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border: solid #78897f;
+    border-width: 1.4px 1.4px 0 0;
+    transform: translateY(-50%) rotate(45deg);
+    transition: none;
+  }
 
-.qualified-component-groups .framework-component-link:is(:hover, :focus-visible) {
-  color: #075e4a;
-  background: #edf3ef;
-  text-decoration: none;
-}
+  &:is(:hover, :focus-visible) {
+    color: #075e4a;
+    background: #edf3ef;
+    text-decoration: none;
+  }
 
-.qualified-component-groups .framework-component-link:is(:hover, :focus-visible)::after {
-  border-color: #075e4a;
-}
+  &:is(:hover, :focus-visible)::after { border-color: #075e4a; }
 
-.qualified-component-groups .framework-component-link:focus-visible {
-  outline: 2px solid #24684f;
-  outline-offset: -2px;
+  &:focus-visible {
+    outline: 2px solid #24684f;
+    outline-offset: -2px;
+  }
 }
 
 @container component-pool (min-width: 520px) {
@@ -151,4 +150,55 @@
   .qualified-component-groups { padding: 6px; }
   .qualified-component-groups .framework-column header { padding: 10px 12px; }
   .qualified-component-groups .framework-component-link { min-height: 34px; }
+}
+
+/* Stage order in the document is also the reading order on narrow screens. */
+.framework-tools { container: tool-index / inline-size; }
+.framework-tools .framework-tool-groups:has(> .framework-tool-group) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.framework-tool-groups > .framework-tool-group {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.framework-tool-groups > .framework-tool-group > header span { font-size: 14px; }
+.framework-tool-groups > .framework-tool-group > header small { font-size: 9px; }
+.framework-tool-groups > .framework-tool-group > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-content: stretch;
+  gap: 0 12px;
+  padding: 5px 9px;
+}
+.framework-tool-groups > .framework-tool-group .framework-tool-link {
+  min-height: 28px;
+}
+.framework-tool-groups > .framework-tool-group .framework-tool-link:not(:nth-last-child(-n+2)) {
+  box-shadow: inset 0 -1px #e5ebe7;
+}
+
+@container tool-index (min-width: 720px) {
+  /* The middle track lets the lower two cards start at different heights. */
+  .framework-tools .framework-tool-groups:has(> .framework-tool-group) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "design development"
+      "build  development"
+      "build  test";
+  }
+  .framework-tool-groups > .tool-group-design { grid-area: design; }
+  .framework-tool-groups > .tool-group-development { grid-area: development; }
+  .framework-tool-groups > .tool-group-build { grid-area: build; }
+  .framework-tool-groups > .tool-group-test { grid-area: test; }
+}
+
+@container tool-index (max-width: 410px) {
+  .framework-tool-groups > .framework-tool-group > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .framework-tool-groups > .framework-tool-group .framework-tool-link { min-height: 36px; }
+  .framework-tool-groups > .framework-tool-group .framework-tool-link:nth-last-child(2) {
+    box-shadow: inset 0 -1px #e5ebe7;
+  }
 }
