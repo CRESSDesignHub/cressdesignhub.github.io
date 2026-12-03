@@ -101,7 +101,8 @@
     grid-template-columns: minmax(98px, 22%) minmax(0, 1fr);
   }
   .security-column .framework-component-links {
-    column-count: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
