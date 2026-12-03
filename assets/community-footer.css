@@ -36,7 +36,7 @@
 
 .community-footer__wechat {
   display: grid;
-  grid-template-columns: 6.125rem minmax(0, 1fr);
+  grid-template-columns: min(126px, 38%) minmax(0, 1fr);
   align-items: center;
   gap: clamp(.75rem, 1.25vw, 1.125rem);
   padding: .875rem clamp(.75rem, 1.25vw, 1.1875rem);
@@ -46,43 +46,14 @@
 }
 
 .community-footer__qr-slot {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: .5rem;
-  min-height: 6.4375rem;
   margin: 0;
+}
+
+.community-footer__qr-slot img {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 4px;
-  background: #fff;
-  color: #34534a;
-}
-
-.community-footer__qr-slot figcaption {
-  font-size: .75rem;
-  line-height: 1.35;
-}
-
-.community-footer__qr-mark {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  gap: 5px;
-  width: 3.125rem;
-  height: 3.125rem;
-}
-
-.community-footer__qr-mark > span {
-  border: 2px solid currentColor;
-  padding: 3px;
-  background: currentColor content-box;
-}
-
-.community-footer__qr-mark > span:last-child {
-  width: 6px;
-  height: 6px;
-  padding: 0;
-  border: 0;
-  box-shadow: 12px 4px currentColor, 4px 13px currentColor, 15px 15px currentColor;
 }
 
 .community-footer__wechat-copy {
@@ -102,6 +73,31 @@
   color: #b7c9bf;
   font-size: .875rem;
   line-height: 1.5;
+}
+
+.community-footer__wechat-copy .community-footer__heading {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.community-footer__wechat-copy .community-footer__copy {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.community-footer__wechat-copy p + h2 {
+  margin-top: 10px;
+}
+
+.community-footer__wechat-copy a {
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.community-footer__wechat-copy a:is(:hover, :focus-visible) {
+  text-decoration: underline;
 }
 
 .community-footer__partners .community-footer__heading {
