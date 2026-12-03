@@ -27,28 +27,7 @@ Error generating stack: `+e.message+`
   ],
   "repositoryUrl": "https://github.com/Accenture/SWAO"
 },
-{
-  "id": "TL061",
-  "name": "Statelessor MCP Server",
-  "category": "构建",
-  "summary": "将 MCP 客户端接入 Statelessor，识别 .NET 或 Java 中的有状态模式并给出改造建议。",
-  "input": "本地项目路径或 Git 仓库地址，按任务补充项目名称、问题类型或脚本类型",
-  "process": "MCP 服务校验并打包输入，将项目提交给后端 API 分析，再将结果整理为文本返回客户端",
-  "output": "状态分析报告、修复指导、离线脚本、历史发现或错误信息",
-  "origin": "Statelessor MCP 官方 npm 包",
-  "sourceUrl": "https://www.npmjs.com/package/statelessor-mcp",
-  "access": "可通过 npm 本地运行。在线分析依赖后端 API，npm 所列仓库暂不可公开访问。",
-  "maturity": "已发布 v1.0.0，适合概念验证",
-  "license": "MIT（MCP 服务端）",
-  "scenarios": [
-    "在对话中扫描本地或远程项目，识别会话状态等模式",
-    "针对发现的状态依赖获取改造指导",
-    "生成 Bash 或 PowerShell 脚本以便离线分析",
-    "回顾项目历史扫描结果",
-    "验证通过 AI 助手开展架构治理的可行性"
-  ],
-  "repositoryUrl": ""
-},
+
 
 
 {
