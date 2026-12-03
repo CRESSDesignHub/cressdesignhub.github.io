@@ -230,10 +230,9 @@ return(0,k.jsxs)(`main`,{children:[(0,k.jsxs)(`header`,{className:`site-header`,
 })]}),(0,k.jsxs)(`article`,{className:`framework-column middleware-column`,children:[(0,k.jsxs)(`header`,{children:[(0,k.jsx)(O,{size:20}),(0,k.jsxs)(`span`,{children:[(0,k.jsx)(`small`,{children:`11 TYPES · 已通过质量门禁`}),`异构中间件组件`]})]}),(0,k.jsx)("div", {
   className: "framework-stack",
   children: [
+    ["基础软件库", ["HC07", "HC08", "HC09", "HC10", "HC11"]],
     ["容器基础设施", ["HC01", "HC02", "HC03"]],
-    ["Web 中间件", ["HC04", "HC05", "HC06"]],
-    ["安全基础库", ["HC07", "HC08"]],
-    ["通用处理库", ["HC09", "HC10", "HC11"]]
+    ["Web 中间件", ["HC04", "HC05", "HC06"]]
   ].map(([title, ids]) => (0,k.jsxs)("div", {children: [
     (0,k.jsx)("strong", {children: title}),
     (0,k.jsx)("div", {
