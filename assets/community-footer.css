@@ -86,6 +86,10 @@
   line-height: 1.45;
 }
 
+.community-footer__join-phrase {
+  white-space: nowrap;
+}
+
 .community-footer__wechat-copy p + h2 {
   margin-top: 10px;
 }
